@@ -165,6 +165,30 @@ The suite has 72 tests. It uses `pulseops_test` and a temporary `pulseops_test_*
 | `npm run lint` | `frontend/` | Run oxlint |
 | `npm run preview` | `frontend/` | Serve the production build (port 4173; set `CORS_ORIGIN` to match) |
 
+### Deploying to Vercel + MongoDB Atlas
+
+The repository deploys as one Vercel project: the frontend as static files and the Express API as a serverless function under `/api` (see `vercel.json` and `api/index.js`).
+
+> **There is no authentication.** Anyone who can open the deployed URL can read, change and delete data. Use it for a demo with sample data only.
+
+1. **Database.** Create a free cluster at [MongoDB Atlas](https://www.mongodb.com/atlas), add a database user, and allow access from `0.0.0.0/0` under Network Access (Vercel functions have no fixed IP). Copy the connection string and put the database name in it:
+
+   ```text
+   mongodb+srv://<user>:<password>@<cluster-host>/pulseops?retryWrites=true&w=majority
+   ```
+
+2. **Vercel project.** At <https://vercel.com/new>, import this repository. Leave the Root Directory as the repository root; build settings come from `vercel.json`.
+3. **Environment variable.** Add `MONGO_URI` with the connection string from step 1. `VITE_API_URL` is not needed, because production builds call `/api` on the same domain.
+4. **Deploy**, then open `https://<your-project>.vercel.app`.
+5. **Sample data (optional).** Run the seed from your machine against Atlas (PowerShell):
+
+   ```powershell
+   cd backend
+   $env:MONGO_URI = "<your Atlas connection string>"
+   npm run seed
+   Remove-Item Env:MONGO_URI
+   ```
+
 ## 4. API Endpoints Reference
 
 Base URL: `http://localhost:5000/api`
