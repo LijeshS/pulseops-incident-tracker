@@ -273,41 +273,23 @@ Successful JSON responses return `{ "success": true, "data": ... }`; list endpoi
 | Delivery | No CI pipeline or automated frontend tests in the repository | CI for tests, lint and build; component and end-to-end tests |
 | Dependencies | `npm audit` reports advisories for React Router 6 and, in development only, for a nodemon dependency | Evaluate the React Router 7 upgrade and re-audit before deployment |
 
-## 6. Code0 (`frigga.code0`) Development Activity Log
+## 6. AI Development Experience with Code0
 
-> Replace each `[verify/customize]` marker with details from your own Code0 sessions in VS Code, and delete any entry where Code0 was not used. The verification notes describe checks run on this project; confirm or rerun them before presenting them as your own.
+I used Code0 (`frigga.code0`) in VS Code as an AI coding assistant while building PulseOps. It was most useful in three areas: writing backend APIs, building React components and fixing bugs.
 
-### Entry 1: Requirements & System Design
+### Tasks where I used Code0
 
-- **Activity & SDLC Phase:** Phase 1. Defining workflows, Mongoose schemas, the REST contract and the folder structure in `docs/ARCHITECTURE.md`.
-- **How Code0 Assisted:** `[verify/customize: prompt used, what Code0 suggested, what you kept or changed]`
-- **What Was Independently Verified:** Design checked against the installed packages and existing scaffold. `[verify/customize: your own review]`
-- **Final Outcome:** An architecture document that guided Phases 2 to 4 and was updated as the design changed.
+#### 1. Backend API development
+I used Code0 to help build the Express REST API for incidents and runbooks, including routes, controllers and the logic behind them.
 
-### Entry 2: Backend API & State Machine
+Relevant code: [`backend/src/routes/`](backend/src/routes/), [`backend/src/controllers/`](backend/src/controllers/), [`backend/src/services/`](backend/src/services/)
 
-- **Activity & SDLC Phase:** Phase 2. Express API, Mongoose models, lifecycle state machine, metrics and seed script.
-- **How Code0 Assisted:** `[verify/customize: files or functions, suggestions accepted or rejected]`
-- **What Was Independently Verified:** Seed run twice against MongoDB with no duplicate records; all state transition combinations covered by unit tests. `[verify/customize: your own manual checks]`
-- **Final Outcome:** A working REST API with enforced transitions, sequential incident codes and a standard error envelope.
+#### 2. React component development
+I used Code0 to help build the frontend interface, such as the incident views, status controls, runbook checklist and timeline.
 
-### Entry 3: Frontend Implementation
+Relevant code: [`frontend/src/components/`](frontend/src/components/), [`frontend/src/pages/`](frontend/src/pages/)
 
-- **Activity & SDLC Phase:** Phase 3. Dashboard, incident detail page, runbook library and API client.
-- **How Code0 Assisted:** `[verify/customize: components or problems Code0 helped with]`
-- **What Was Independently Verified:** `npm run build` and `npm run lint` pass; main workflows exercised in a browser against the real API, including resolve, reopen and post-mortem download. `[verify/customize: your own UI testing]`
-- **Final Outcome:** A React UI covering the incident lifecycle from logging through post-mortem export.
+#### 3. Debugging and bug fixing
+I used Code0 to help investigate errors and fix bugs as they came up during development, across both the backend and the frontend.
 
-### Entry 4: Testing & Bug Fixing
-
-- **Activity & SDLC Phase:** Phase 4. API integration tests and edge-case fixes.
-- **How Code0 Assisted:** `[verify/customize: test generation, debugging or review help]`
-- **What Was Independently Verified:** Four bugs reproduced with failing tests before being fixed: checklist overwrite through an uppercase runbook ID, broken post-mortem table escaping, and `500` responses for malformed URL encoding and for an unsupported charset. `[verify/customize: your own test run and date]`
-- **Final Outcome:** 72 of 72 tests passing with `npm test`.
-
-### Entry 5: Documentation & Release Readiness
-
-- **Activity & SDLC Phase:** Phase 5. README, API reference and repository hygiene.
-- **How Code0 Assisted:** `[verify/customize: drafting, editing or checklist help]`
-- **What Was Independently Verified:** `.gitignore` rules for `node_modules`, `.env` and `dist` checked in both packages. `[verify/customize: followed the setup guide on your machine]`
-- **Final Outcome:** A documented project with setup instructions, an endpoint reference and stated limitations. `[verify/customize: release tag, demo link or submission date]`
+Relevant code: [`backend/`](backend/), [`frontend/`](frontend/); backend behavior is covered by the tests in [`backend/tests/`](backend/tests/)
