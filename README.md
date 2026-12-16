@@ -4,6 +4,31 @@
 
 An incident and on-call runbook tracker built on the MERN stack (MongoDB, Express, React, Node.js).
 
+## Features and Functionality
+
+- **Incident dashboard** with open and resolved counts, active SEV-1/SEV-2 incidents and average MTTR
+- **Search and filters** by text, status, severity and service
+- **Incident lifecycle** (Open → Investigating → Mitigated → Resolved), enforced by the server
+- **Guardrails**: a root cause is required to resolve, and a regression note is required to reopen
+- **Runbook library** to create step-by-step response procedures with command hints
+- **Runbook checklists** attached to incidents, with completion times for each step
+- **Audit timeline** of status changes, completed steps and investigation notes
+- **Post-mortem export** as Markdown for resolved incidents
+- **REST API** with request validation and a consistent error format
+
+## Screenshots
+
+Try it live: https://pulseops-incident-tracker.vercel.app
+
+### Incident dashboard
+![Incident dashboard with summary metrics and a list of six incidents](docs/screenshots/dashboard.png)
+
+### Incident details, runbook checklist and timeline
+![A mitigated SEV-2 incident with its lifecycle stepper, runbook checklist and timeline](docs/screenshots/incident-detail.png)
+
+### Runbook library
+![Runbook library grouped by service, with a form to create a runbook](docs/screenshots/runbooks.png)
+
 ## 1. Project Overview & Practical Problem Solved
 
 During a production outage, the facts about the incident are usually scattered across chat threads, wiki pages and people's memory. Responders lose time finding the right runbook, nobody is sure which mitigation steps have already been tried, and the post-mortem gets reconstructed by hand days later.
